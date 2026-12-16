@@ -1,0 +1,20 @@
+diff --git a/sam3d_objects/model/backbone/dit/embedder/dino.py b/sam3d_objects/model/backbone/dit/embedder/dino.py
+index c489fe7..8b4d7a1 100644
+--- a/sam3d_objects/model/backbone/dit/embedder/dino.py
++++ b/sam3d_objects/model/backbone/dit/embedder/dino.py
+@@ -32,6 +32,15 @@ class Dino(torch.nn.Module):
+             if backbone_kwargs:
+                 logger.info(f"DINO backbone kwargs: {backbone_kwargs}")
+             
++            # Thesis patch (2026-11-08): use the local torch-hub clone when it exists. source="github" asks GitHub
++            # for the repo on every load, and HTTP 504s from GitHub crashed whole pipeline jobs. Same code + weights.
++            if source == "github":
++                import os
++                _owner_repo = repo_or_dir.split(":")[0].replace("/", "_")
++                _local = os.path.join(torch.hub.get_dir(), f"{_owner_repo}_main")
++                if os.path.isfile(os.path.join(_local, "hubconf.py")):
++                    repo_or_dir, source = _local, "local"
++                    logger.info(f"Using local torch-hub clone {_local}")
+             self.backbone = torch.hub.load(
+                 repo_or_dir=repo_or_dir,
+                 model=dino_model,

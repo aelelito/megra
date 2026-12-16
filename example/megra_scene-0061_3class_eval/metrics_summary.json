@@ -1,0 +1,93 @@
+{
+  "label_aps": {
+    "vehicle": {
+      "0.5": 0.10914789428678318,
+      "1.0": 0.31477381444453056,
+      "2.0": 0.6611605672222207,
+      "4.0": 0.7374573166953696
+    },
+    "pedestrian": {
+      "0.5": 0.5863680497371854,
+      "1.0": 0.5863680497371854,
+      "2.0": 0.5863680497371854,
+      "4.0": 0.5863680497371854
+    },
+    "bicycle": {
+      "0.5": 0.0,
+      "1.0": 0.0,
+      "2.0": 0.0,
+      "4.0": 0.0
+    }
+  },
+  "mean_dist_aps": {
+    "vehicle": 0.455634898162226,
+    "pedestrian": 0.5863680497371854,
+    "bicycle": 0.0
+  },
+  "mean_ap": 0.3473343159664705,
+  "label_tp_errors": {
+    "vehicle": {
+      "trans_err": 0.7085482284797275,
+      "scale_err": 0.3163136772242795,
+      "orient_err": 0.5894510879446171,
+      "vel_err": 5.045795568982705,
+      "attr_err": 1.0
+    },
+    "pedestrian": {
+      "trans_err": 0.10132208766852466,
+      "scale_err": 0.475451311049047,
+      "orient_err": 0.19670614086083643,
+      "vel_err": 1.3528979777786854,
+      "attr_err": 1.0
+    },
+    "bicycle": {
+      "trans_err": 1.0,
+      "scale_err": 1.0,
+      "orient_err": 1.0,
+      "vel_err": 1.0,
+      "attr_err": 1.0
+    }
+  },
+  "tp_errors": {
+    "trans_err": 0.6032901053827507,
+    "scale_err": 0.5972549960911088,
+    "orient_err": 0.5953857429351511,
+    "vel_err": 2.466231182253797,
+    "attr_err": 1.0
+  },
+  "tp_scores": {
+    "trans_err": 0.39670989461724926,
+    "scale_err": 0.40274500390889123,
+    "orient_err": 0.4046142570648489,
+    "vel_err": 0.0,
+    "attr_err": 0.0
+  },
+  "nd_score": 0.2940740735423342,
+  "eval_time": 0.018199920654296875,
+  "cfg": {
+    "class_range": {
+      "vehicle": 50,
+      "pedestrian": 40,
+      "bicycle": 40
+    },
+    "dist_fcn": "center_distance",
+    "dist_ths": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "dist_th_tp": 2.0,
+    "min_recall": 0.1,
+    "min_precision": 0.1,
+    "max_boxes_per_sample": 500,
+    "mean_ap_weight": 5
+  },
+  "meta": {
+    "use_camera": true,
+    "use_lidar": false,
+    "use_radar": false,
+    "use_map": false,
+    "use_external": false
+  }
+}

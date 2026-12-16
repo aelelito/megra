@@ -1,0 +1,52 @@
+# 1class: one class: every object is a "vehicle".
+
+# pipeline output (8-class detection names) -> this scheme
+remap:
+  car:                  "vehicle"
+  truck:                "vehicle"
+  bus:                  "vehicle"
+  trailer:              "vehicle"
+  construction_vehicle: "vehicle"
+  pedestrian:           "vehicle"
+  motorcycle:           "vehicle"
+  bicycle:              "vehicle"
+
+# evaluation: classes and their range [m] (nuScenes detection_cvpr_2019 ranges; "vehicle" takes the car range)
+classes: ["vehicle"]
+class_ranges:
+  vehicle:              50
+
+# evaluation: ground-truth category name -> class (null = not evaluated, as the official nuScenes protocol).
+# Full nuScenes category names, and the short names a converted dataset may use. Add your own names here.
+gt_categories:
+  vehicle.bicycle:                      "vehicle"
+  vehicle.bus.bendy:                    "vehicle"
+  vehicle.bus.rigid:                    "vehicle"
+  vehicle.car:                          "vehicle"
+  vehicle.construction:                 "vehicle"
+  vehicle.motorcycle:                   "vehicle"
+  vehicle.trailer:                      "vehicle"
+  vehicle.truck:                        "vehicle"
+  human.pedestrian.adult:               "vehicle"
+  human.pedestrian.child:               "vehicle"
+  human.pedestrian.construction_worker: "vehicle"
+  human.pedestrian.police_officer:      "vehicle"
+  human.pedestrian.personal_mobility:   null
+  human.pedestrian.stroller:            null
+  human.pedestrian.wheelchair:          null
+  movable_object.barrier:               null
+  movable_object.debris:                null
+  movable_object.pushable_pullable:     null
+  movable_object.trafficcone:           null
+  static_object.bicycle_rack:           null
+  animal:                               null
+  vehicle.emergency.ambulance:          null
+  vehicle.emergency.police:             null
+  car:                                  "vehicle"
+  truck:                                "vehicle"
+  bus:                                  "vehicle"
+  trailer:                              "vehicle"
+  construction_vehicle:                 "vehicle"
+  pedestrian:                           "vehicle"
+  motorcycle:                           "vehicle"
+  bicycle:                              "vehicle"

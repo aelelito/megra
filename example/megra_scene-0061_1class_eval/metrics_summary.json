@@ -1,0 +1,63 @@
+{
+  "label_aps": {
+    "vehicle": {
+      "0.5": 0.322106487976316,
+      "1.0": 0.4797696737513659,
+      "2.0": 0.5906388042178506,
+      "4.0": 0.6485896371085181
+    }
+  },
+  "mean_dist_aps": {
+    "vehicle": 0.5102761507635127
+  },
+  "mean_ap": 0.5102761507635127,
+  "label_tp_errors": {
+    "vehicle": {
+      "trans_err": 0.3151124606637749,
+      "scale_err": 0.46333549136016094,
+      "orient_err": 0.313348724781432,
+      "vel_err": 2.8051746630082897,
+      "attr_err": 1.0
+    }
+  },
+  "tp_errors": {
+    "trans_err": 0.3151124606637749,
+    "scale_err": 0.46333549136016094,
+    "orient_err": 0.313348724781432,
+    "vel_err": 2.8051746630082897,
+    "attr_err": 1.0
+  },
+  "tp_scores": {
+    "trans_err": 0.684887539336225,
+    "scale_err": 0.536664508639839,
+    "orient_err": 0.6866512752185681,
+    "vel_err": 0.0,
+    "attr_err": 0.0
+  },
+  "nd_score": 0.44595840770121964,
+  "eval_time": 0.030426025390625,
+  "cfg": {
+    "class_range": {
+      "vehicle": 50
+    },
+    "dist_fcn": "center_distance",
+    "dist_ths": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "dist_th_tp": 2.0,
+    "min_recall": 0.1,
+    "min_precision": 0.1,
+    "max_boxes_per_sample": 500,
+    "mean_ap_weight": 5
+  },
+  "meta": {
+    "use_camera": true,
+    "use_lidar": false,
+    "use_radar": false,
+    "use_map": false,
+    "use_external": false
+  }
+}

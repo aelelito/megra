@@ -1,0 +1,43 @@
+diff --git a/sam_3d_body/models/backbones/dinov3.py b/sam_3d_body/models/backbones/dinov3.py
+index bd0103a..fdc76c2 100644
+--- a/sam_3d_body/models/backbones/dinov3.py
++++ b/sam_3d_body/models/backbones/dinov3.py
+@@ -12,10 +12,14 @@ class Dinov3Backbone(nn.Module):
+         self.name = name
+         self.cfg = cfg
+ 
++        # 2026-11-10 (thesis): use the cached hub repo when it exists; source="github" contacts GitHub on every start
++        # (an HTTP 504 there failed a job). Same code either way.
++        import os
++        _local = os.path.join(torch.hub.get_dir(), "facebookresearch_dinov3_main")
+         self.encoder = torch.hub.load(
+-            "facebookresearch/dinov3",
++            _local if os.path.isdir(_local) else "facebookresearch/dinov3",
+             self.name,
+-            source="github",
++            source="local" if os.path.isdir(_local) else "github",
+             pretrained=False,
+             drop_path=self.cfg.MODEL.BACKBONE.DROP_PATH_RATE,
+         )
+diff --git a/tools/build_detector.py b/tools/build_detector.py
+index d80ed37..d04684e 100644
+--- a/tools/build_detector.py
++++ b/tools/build_detector.py
+@@ -126,12 +126,15 @@ def run_detectron2_vitdet(
+     )
+     if valid_idx.sum() == 0 and default_to_full_image:
+         boxes = np.array([0, 0, width, height]).reshape(1, 4)
++        scores = np.array([bbox_thr], dtype=np.float32)
+     else:
+         boxes = det_instances.pred_boxes.tensor[valid_idx].cpu().numpy()
++        scores = det_instances.scores[valid_idx].cpu().numpy().astype(np.float32)
+ 
+-    # Sort boxes to keep a consistent output order
++    # Sort boxes (and scores, to match) to keep a consistent output order
+     sorted_indices = np.lexsort(
+         (boxes[:, 3], boxes[:, 2], boxes[:, 1], boxes[:, 0])
+     )  # shape: [len(boxes),]
+     boxes = boxes[sorted_indices]
+-    return boxes
++    scores = scores[sorted_indices]
++    return boxes, scores

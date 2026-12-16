@@ -1,0 +1,59 @@
+# 8class: the 8 nuScenes detection classes MeGRA labels.
+
+# pipeline output (8-class detection names) -> this scheme
+remap:
+  car:                  "car"
+  truck:                "truck"
+  bus:                  "bus"
+  trailer:              "trailer"
+  construction_vehicle: "construction_vehicle"
+  pedestrian:           "pedestrian"
+  motorcycle:           "motorcycle"
+  bicycle:              "bicycle"
+
+# evaluation: classes and their range [m] (nuScenes detection_cvpr_2019 ranges; "vehicle" takes the car range)
+classes: ["car", "truck", "bus", "trailer", "construction_vehicle", "pedestrian", "motorcycle", "bicycle"]
+class_ranges:
+  car:                  50
+  truck:                50
+  bus:                  50
+  trailer:              50
+  construction_vehicle: 50
+  pedestrian:           40
+  motorcycle:           40
+  bicycle:              40
+
+# evaluation: ground-truth category name -> class (null = not evaluated, as the official nuScenes protocol).
+# Full nuScenes category names, and the short names a converted dataset may use. Add your own names here.
+gt_categories:
+  vehicle.bicycle:                      "bicycle"
+  vehicle.bus.bendy:                    "bus"
+  vehicle.bus.rigid:                    "bus"
+  vehicle.car:                          "car"
+  vehicle.construction:                 "construction_vehicle"
+  vehicle.motorcycle:                   "motorcycle"
+  vehicle.trailer:                      "trailer"
+  vehicle.truck:                        "truck"
+  human.pedestrian.adult:               "pedestrian"
+  human.pedestrian.child:               "pedestrian"
+  human.pedestrian.construction_worker: "pedestrian"
+  human.pedestrian.police_officer:      "pedestrian"
+  human.pedestrian.personal_mobility:   null
+  human.pedestrian.stroller:            null
+  human.pedestrian.wheelchair:          null
+  movable_object.barrier:               null
+  movable_object.debris:                null
+  movable_object.pushable_pullable:     null
+  movable_object.trafficcone:           null
+  static_object.bicycle_rack:           null
+  animal:                               null
+  vehicle.emergency.ambulance:          null
+  vehicle.emergency.police:             null
+  car:                                  "car"
+  truck:                                "truck"
+  bus:                                  "bus"
+  trailer:                              "trailer"
+  construction_vehicle:                 "construction_vehicle"
+  pedestrian:                           "pedestrian"
+  motorcycle:                           "motorcycle"
+  bicycle:                              "bicycle"

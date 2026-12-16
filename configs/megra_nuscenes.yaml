@@ -1,0 +1,91 @@
+# MeGRA on nuScenes (v1.0-mini / v1.0-trainval): the final pipeline of the thesis.
+# Paths may use environment variables: ${MEGRA_DATA} (set it, or write the path) and ${MEGRA_MODELS}
+# (default: <repository>/models, the layout written by scripts/setup_models.sh).
+
+# ── data ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+dataset:
+  data_root: ${MEGRA_DATA}/nuscenes      # folder holding v1.0-mini/ (or v1.0-trainval/), samples/, sweeps/
+  version: v1.0-mini                     # the table folder: v1.0-mini | v1.0-trainval | v1.0-test | your own
+  split: val                             # only written into the submission JSON ('split' field)
+  cameras: [CAM_FRONT, CAM_FRONT_LEFT, CAM_FRONT_RIGHT, CAM_BACK, CAM_BACK_LEFT, CAM_BACK_RIGHT]
+  # cameras whose masks also constrain an object cut off at this camera's image border
+  neighbour_cameras:
+    CAM_FRONT: [CAM_FRONT_LEFT, CAM_FRONT_RIGHT]
+    CAM_FRONT_LEFT: [CAM_FRONT, CAM_BACK_LEFT]
+    CAM_FRONT_RIGHT: [CAM_FRONT, CAM_BACK_RIGHT]
+    CAM_BACK: [CAM_BACK_LEFT, CAM_BACK_RIGHT]
+    CAM_BACK_LEFT: [CAM_FRONT_LEFT, CAM_BACK]
+    CAM_BACK_RIGHT: [CAM_FRONT_RIGHT, CAM_BACK]
+  lidar_window: 3                        # LiDAR sweeps before / after the keyframe for the fallback (objects and
+                                         # persons without any anchor-sweep return in their mask)
+
+output_dir: ./output
+
+# ── models (see README "Models") ─────────────────────────────────────────────────────────────────────────────────────
+models:
+  sam3_ckpt: ${MEGRA_MODELS}/sam3/sam3.pt
+  sam3d_objects_repo: ${MEGRA_MODELS}/sam-3d-objects
+  sam3d_objects_config: ${MEGRA_MODELS}/sam-3d-objects/checkpoints/hf/pipeline.yaml
+  sam3d_body_repo: ${MEGRA_MODELS}/sam-3d-body
+  sam3d_body_ckpt: ${MEGRA_MODELS}/sam-3d-body/checkpoints/sam-3d-body-dinov3/model.ckpt
+  sam3d_body_mhr: ${MEGRA_MODELS}/sam-3d-body/checkpoints/sam-3d-body-dinov3/assets/mhr_model.pt
+  ldcm_repo: ${MEGRA_MODELS}/LDCM
+  ldcm_ckpt: ${MEGRA_MODELS}/LDCM/checkpoints/LDCM
+  ldcm_moge_ckpt: ${MEGRA_MODELS}/LDCM/checkpoints/moge-2-vits-normal/model.pt
+  ldcm_utils3d_vendor: ${MEGRA_MODELS}/ldcm_utils3d_vendor
+  terraseg_repo: ${MEGRA_MODELS}/TerraSeg
+  terraseg_ckpt: ${MEGRA_MODELS}/TerraSeg/checkpoints/terraseg_s.pth
+
+# ── segmentation (SAM3) ──────────────────────────────────────────────────────────────────────────────────────────────
+# text prompt -> 'body' (SAM 3D Body) | 'objects' (SAM 3D Objects). The order matters (dedup, output order).
+prompts:
+  pedestrian: body
+  car: objects
+  bicycle: objects
+  motorcycle: objects
+  bus: objects
+  truck: objects
+  construction vehicle: objects
+  trailer: objects
+segmentation:
+  score_thresh: 0.5                      # SAM3 detection score
+  min_mask_px: 100
+  dedup_iou: 0.5                         # masks of two classes with IoU >= 0.5: the class with the lower number goes
+  dedup_priority: {pedestrian: 0, car: 1, bicycle: 2, truck: 3, motorcycle: 4, trailer: 5, bus: 6, construction vehicle: 7}
+
+# ── LiDAR ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+lidar:
+  ego_body_filter: true                  # drop returns on the ego vehicle: |x| < half_x, |y| < half_y, z_min < z < z_max
+  ego_box: {half_x: 4.0, half_y: 1.5, z_min: 0.5, z_max: 2.5}
+
+# in-mask return selection: mask eroded by 3 px, ground-free returns, DBSCAN on ego x, y, the biggest cluster
+selection:
+  mask_erode_px: 3
+  min_samples: 2
+  eps: {pedestrian: 0.2, bicycle: 0.2, motorcycle: 0.75, car: 0.5, truck: 1.4, bus: 1.4, trailer: 1.4,
+        construction vehicle: 1.4}
+  growth_eps: 0.30                       # [m] region-growing step beyond the image border (cut-off vehicles / two-wheelers)
+
+# ── objects: SAM 3D Objects (LDCM point map) + post-hoc fit (fit settings: megra/models/posthoc_fit.py) ───────────────
+objects:
+  fit_classes: [car, truck, bus, trailer, construction vehicle, bicycle, motorcycle]
+  seed: 42                               # SAM 3D Objects' sampling seed
+  mesh_points: 20000                     # vertices kept per mesh in the cache (boxes come from the full mesh)
+
+# ── persons: SAM 3D Body + projective ICP along the body's own ray onto its LiDAR returns ──────────────────────────
+persons:
+  depth_correction: true
+
+rider_merge:
+  footprint_margin: 0.2                  # person centre inside the bike's BEV footprint + 0.2 m -> one box (bike label)
+
+cross_camera_merge:
+  enabled: true
+  border_threshold: 0.15                 # candidates: mask within 15 % of the image width from the shared edge
+  bev_overlap_thresh: 0.1
+  compatible_class_groups: [[car, truck], [motorcycle, bicycle], [truck, trailer, bus]]
+  adjacent_cam_pairs: [[CAM_FRONT_LEFT, CAM_FRONT], [CAM_FRONT, CAM_FRONT_RIGHT], [CAM_FRONT_RIGHT, CAM_BACK_RIGHT],
+                       [CAM_BACK_RIGHT, CAM_BACK], [CAM_BACK, CAM_BACK_LEFT], [CAM_BACK_LEFT, CAM_FRONT_LEFT]]
+
+export:
+  heading_to_travel: true                # vehicle / two-wheeler yaw: the end pointing within 90 deg of the ego heading

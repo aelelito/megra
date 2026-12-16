@@ -1,0 +1,33 @@
+# Model files written by scripts/setup_models.sh: SHA-256, size [bytes], path relative to $MEGRA_MODELS.
+# Identical to the files of the thesis runs. Checked by scripts/check_setup.py (sizes; --checksums: SHA-256).
+924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a  1356917  sam3/bpe_simple_vocab_16e6.txt.gz
+9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e  3450062241  sam3/sam3.pt
+53c3d226b21df85c0bb3d16e6e4fa63abde0d6167525765eb929d02bfa9d358c  3548  sam-3d-objects/checkpoints/hf/pipeline.yaml
+f8077c36a06eaf890dd93cda1937411f793dea1eb80b3dd9329f2038ba84a111  171476155  sam-3d-objects/checkpoints/hf/slat_decoder_gs.ckpt
+53f054e02a0c185f0a6885d30bb6ca0ec92efe0a98148688e7f05f7c26afe670  576  sam-3d-objects/checkpoints/hf/slat_decoder_gs.yaml
+731a0eceaa47945b52aa27f650d695b2aea9cc70945751e5609e5cb5b49f0186  170269801  sam-3d-objects/checkpoints/hf/slat_decoder_gs_4.ckpt
+3d1dfd4c56cdac56f30e0cf5eb310d4df973fe25c60ac0a462c86ca4e3bf8b48  575  sam-3d-objects/checkpoints/hf/slat_decoder_gs_4.yaml
+85907b37b67d8ce5b099a96629bdcfbd873eb407dee6b3aa9a75deb15038db33  363726862  sam-3d-objects/checkpoints/hf/slat_decoder_mesh.ckpt
+93333fcd57a3e36ded0b3bca6969e05ce2b35142029dadab514f41df46d2f985  363728714  sam-3d-objects/checkpoints/hf/slat_decoder_mesh.pt
+8f46952764aa985c50109a56f0b4f07625cdb06457aaded74957d26f3520c69e  300  sam-3d-objects/checkpoints/hf/slat_decoder_mesh.yaml
+6485623145535f42c8afa4cbb68ab9953e54e2f0c1cb1eaf95dcb41051e10181  173263986  sam-3d-objects/checkpoints/hf/slat_encoder.ckpt
+ca80da7f1395a2acef9c6cea30ec3ccc89321ef890c644860f316a4ef1e8ebdb  268  sam-3d-objects/checkpoints/hf/slat_encoder.yaml
+91529bde8e7daa12d09618a66c319e3a5a6398db6b23b958cedcb1c3f28faabb  4906537684  sam-3d-objects/checkpoints/hf/slat_generator.ckpt
+53029fadff6fe34a0344381a16d64d65d0567d603484952712e8969319559c4e  1986  sam-3d-objects/checkpoints/hf/slat_generator.yaml
+6dac1cd7b7fda5a38e0614fadae441f1794f80e39ea2981f1ac8aff0a7e99340  147609242  sam-3d-objects/checkpoints/hf/ss_decoder.ckpt
+baacff269b664f84f7aa1896ebd66128065f6568cdb88d419d5c3d2ccb4193ae  244  sam-3d-objects/checkpoints/hf/ss_decoder.yaml
+dcc47810ac568b11fe6e4821ea1c8d6b960dfbda3e5f68e94c19f44b3bf9e83b  119085402  sam-3d-objects/checkpoints/hf/ss_encoder.ckpt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  sam-3d-objects/checkpoints/hf/ss_encoder.safetensors
+d3df5e18b2cbe87697d319adce0fe7e4fb6266809ad9d2f8c502761739bc4a06  231  sam-3d-objects/checkpoints/hf/ss_encoder.yaml
+225f40479e4cff4f39d6fa14c55be3abad1475bf55b61af3bec1e19ed2f6c146  6690136964  sam-3d-objects/checkpoints/hf/ss_generator.ckpt
+3c265448bca7c057f94e3ef56adea3a895a10bcd9f15f992a41dd03fa35412cd  5076  sam-3d-objects/checkpoints/hf/ss_generator.yaml
+352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc  696110248  sam-3d-body/checkpoints/sam-3d-body-dinov3/assets/mhr_model.pt
+b5a2f9d305dd02626b967aa2e86021fba07065df66ce7a7e00ffb9664f150abf  2109129346  sam-3d-body/checkpoints/sam-3d-body-dinov3/model.ckpt
+1012fc3f39cb5e90e3f8fbadf7bded31604bfafdce0321d17a7c1a2d3f08b88d  1488  sam-3d-body/checkpoints/sam-3d-body-dinov3/model_config.yaml
+497d3b3bb8bf77b33be730ba1d56aa4c10af95964b1b026006b0578371414eeb  954767095  LDCM/checkpoints/LDCM/ldcm.pt
+79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc  140550416  LDCM/checkpoints/moge-2-vits-normal/model.pt
+221745c957d8dec0f52db4b0905141ca3c420639fbe6dead76a16a20c429de22  46390738  TerraSeg/checkpoints/terraseg_s.pth
+73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71  346393545  cache/torch/hub/checkpoints/dinov2_vitb14_reg4_pretrain.pth
+36e4deffbaef061a2576705b0c36f93621e2ae20bf6274694821b0b492551b51  1217607321  cache/torch/hub/checkpoints/dinov2_vitl14_reg4_pretrain.pth
+5c1b3fd193f37b9dcdd947a12e566189f1c9d2664f4e5e95548e6a4b9fc7adab  20  cache/huggingface/hub/models--Ruicheng--moge-vitl/snapshots/ad326bfb61facd6c52b5a825bc1e34d7c97d9672/README.md
+da96b09a0485a3c45a5aa455e67743c8b4efc4dd8437c1f2aa93c2b4303d957f  1256823446  cache/huggingface/hub/models--Ruicheng--moge-vitl/snapshots/ad326bfb61facd6c52b5a825bc1e34d7c97d9672/model.pt

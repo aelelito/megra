@@ -1,0 +1,43 @@
+diff --git a/ldcm/moge/model/v2.py b/ldcm/moge/model/v2.py
+index a092707..f7f790b 100644
+--- a/ldcm/moge/model/v2.py
++++ b/ldcm/moge/model/v2.py
+@@ -6,9 +6,19 @@ import warnings
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+-import utils3d
+ from huggingface_hub import hf_hub_download
+ 
++# This file expects utils3d.pt.*, a submodule name from a newer utils3d release than the one this
++# container has installed (needed by an unrelated pip package) -- same functions, under utils3d.torch
++# there. Rather than touch the shared `utils3d` (process-wide singleton, used elsewhere by SAM3D's own
++# MoGe calls), a separately renamed copy is vendored for LDCM's own use only; see
++# SAM3DObjectsModel._load_ldcm (autolabeling/src/autolabeling/models/sam3d_objects.py) for how its
++# location reaches sys.path. Not needed once some future utils3d/LDCM release matches on its own.
++try:
++    import utils3d.pt as utils3d
++except ModuleNotFoundError:
++    import ldcm_utils3d.torch as utils3d
++
+ from ..utils.geometry_torch import normalized_view_plane_uv, recover_focal_shift
+ from .modules import DINOv2Encoder, MLP, ConvStack
+ 
+@@ -257,7 +267,7 @@ class MoGeModel(nn.Module):
+                         focal = focal[None].expand(points.shape[0])
+                     _, shift = recover_focal_shift(points, mask_binary, focal=focal)
+                 fx, fy = focal / 2 * (1 + aspect_ratio ** 2) ** 0.5 / aspect_ratio, focal / 2 * (1 + aspect_ratio ** 2) ** 0.5
+-                intrinsics = utils3d.pt.intrinsics_from_focal_center(fx, fy, torch.tensor(0.5, device=points.device, dtype=points.dtype), torch.tensor(0.5, device=points.device, dtype=points.dtype))
++                intrinsics = utils3d.intrinsics_from_focal_center(fx, fy, torch.tensor(0.5, device=points.device, dtype=points.dtype), torch.tensor(0.5, device=points.device, dtype=points.dtype))
+                 points[..., 2] += shift[..., None, None]
+                 if mask_binary is not None:
+                     mask_binary &= points[..., 2] > 0        # in case depth is contains negative values (which should never happen in practice)
+@@ -267,7 +277,7 @@ class MoGeModel(nn.Module):
+ 
+             # If projection constraint is forced, recompute the point map using the actual depth map & intrinsics
+             if force_projection and depth is not None:
+-                points = utils3d.pt.depth_map_to_point_map(depth, intrinsics=intrinsics)
++                points = utils3d.depth_map_to_point_map(depth, intrinsics=intrinsics)
+ 
+             # Apply metric scale
+             if metric_scale is not None and apply_metric:

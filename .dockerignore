@@ -1,0 +1,8 @@
+# build context = code only; models, data and outputs are mounted at run time
+models/
+output/
+*.sif
+*.tar
+*.tar.gz
+**/__pycache__/
+.git/
